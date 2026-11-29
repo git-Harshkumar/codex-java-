@@ -1,11 +1,6 @@
 import axios from 'axios';
-import { Platform } from 'react-native';
 
-// In Android Emulator, localhost is reached via 10.0.2.2.
-// For physical devices or production, set this to your host IP or live backend.
-export const DEFAULT_BASE_URL = Platform.OS === 'android'
-  ? 'http://10.0.2.2:8080'
-  : 'http://localhost:8080';
+export const DEFAULT_BASE_URL = 'http://127.0.0.1:8080';
 
 export const axiosInstance = axios.create({
   baseURL: DEFAULT_BASE_URL,
@@ -15,10 +10,4 @@ export const axiosInstance = axios.create({
     Accept: 'application/json, text/plain, */*',
   },
 });
-
-export const setBaseUrl = (newUrl: string) => {
-  if (newUrl) {
-    axiosInstance.defaults.baseURL = newUrl;
-  }
-};
 

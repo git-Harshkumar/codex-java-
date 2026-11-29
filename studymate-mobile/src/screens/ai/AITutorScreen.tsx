@@ -81,7 +81,7 @@ export const AITutorScreen: React.FC = () => {
       const errorMsg: Message = {
         id: (Date.now() + 1).toString(),
         sender: 'STUDYMATE AI',
-        text: '⚠️ Unable to connect to Spring Boot backend. Please verify your connection at 10.0.2.2:8080.',
+        text: '⚠️ Unable to connect to Spring Boot backend. Please verify your connection at 127.0.0.1:8080.',
         color: Colors.error,
       };
       setMessages(prev => [...prev, errorMsg]);

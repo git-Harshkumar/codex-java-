@@ -2,7 +2,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { User } from '../types/models';
 
 const USER_SESSION_KEY = '@studymate_user_session';
-const BASE_URL_KEY = '@studymate_custom_base_url';
 
 export const storageService = {
   saveUserSession: async (user: User): Promise<void> => {
@@ -28,14 +27,6 @@ export const storageService = {
     } catch (e) {
       console.error('Failed to clear user session', e);
     }
-  },
-
-  saveCustomBaseUrl: async (url: string): Promise<void> => {
-    await AsyncStorage.setItem(BASE_URL_KEY, url);
-  },
-
-  getCustomBaseUrl: async (): Promise<string | null> => {
-    return AsyncStorage.getItem(BASE_URL_KEY);
   },
 };
 

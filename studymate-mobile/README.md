@@ -19,7 +19,7 @@ Other Clients ──────────────┘
 - **Zero backend modifications:** Directly connects to existing `/api/auth`, `/api/ai`, `/api/notes`, and `/api/progress` endpoints.
 - **Shared Data & Logic:** Progress logged during Android quizzes immediately reflects on the web dashboard and vice-versa.
 - **Neo-Brutalist Mobile Design System:** Faithful reproduction of brand colors (`#FAF6EC` cream background, `#C9B8F5` lavender, `#F5A868` orange, `#F5D876` butter, `#8FD6B0` mint, 2.5px solid `#1A1A1A` borders and crisp drop shadows).
-- **Android Networking:** Configured with `http://10.0.2.2:8080` default loopback for the Android Emulator to seamlessly communicate with Spring Boot running on Windows 11 host. Also provides in-app server URL reconfiguration under Settings.
+- **Android Networking:** Uses the fixed backend URL `http://127.0.0.1:8080`, defined in the centralized Axios client. There is no in-app URL setting. On a physical Android device, `127.0.0.1` refers to the device itself; use the computer's LAN IP in the client configuration if the backend runs on your computer.
 
 ---
 
@@ -32,7 +32,7 @@ studymate-mobile/
 │   ├── types/                       # TypeScript interfaces matching backend models
 │   ├── services/
 │   │   ├── api/
-│   │   │   ├── axiosInstance.ts     # Centralized Axios client (10.0.2.2:8080)
+│   │   │   ├── axiosInstance.ts     # Centralized Axios client (127.0.0.1:8080)
 │   │   │   └── index.ts             # Auth, AI, Notes, Progress API services
 │   │   └── storage/
 │   │       └── index.ts             # AsyncStorage session persistence

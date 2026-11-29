@@ -42,7 +42,7 @@ export const AuthScreen: React.FC = () => {
     } catch (err: any) {
       const msg =
         err?.response?.data?.error ||
-        'Cannot connect to the backend. Please check your connection to Spring Boot (10.0.2.2:8080).';
+        'Cannot connect to the backend. Please check your connection to Spring Boot (127.0.0.1:8080).';
       setErrorMsg(msg);
     } finally {
       setLoading(false);
